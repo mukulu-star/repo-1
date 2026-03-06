@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONE CANDLE • $WICK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0c0f;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: #eaeef2;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* gold / flame colors */
+        :root {
+            --gold: #f6b83e;
+            --gold-glow: rgba(246, 184, 62, 0.3);
+            --bg-dark: #0a0c0f;
+            --card-bg: #12161b;
+            --border-glow: 0 0 10px rgba(246, 184, 62, 0.2);
+        }
+
+        /* header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #22262c;
+            background-color: rgba(10, 12, 15, 0.95);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #12161b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .logo-circle img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+        .logo-text span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: #1e2329;
+            border-radius: 50%;
+            transition: 0.2s;
+            border: 1px solid #333a44;
+        }
+
+        .social-icon:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px var(--gold-glow);
+            transform: translateY(-2px);
+        }
+
+        .social-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #e0e6ed;
+        }
+
+        .social-icon:hover svg {
+            fill: var(--gold);
+        }
+
+        /* buttons */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 32px 0 16px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            display: inline-block;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #f6b83e, #e5a00d);
+            color: #0a0c0f;
+            box-shadow: 0 0 20px var(--gold-glow);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #e5a00d, #f6b83e);
+            box-shadow: 0 0 30px #f6b83e;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(246, 184, 62, 0.1);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        /* section styles */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1e2329;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title span {
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        /* hero */
+        .hero {
+            padding: 60px 0 80px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 30%, rgba(246,184,62,0.05) 0%, transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .big {
+            display: block;
+            font-size: 80px;
+            background: linear-gradient(145deg, #f9c851, #f5b01a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+
+        .hero .sub {
+            font-size: 24px;
+            color: #b0b8c0;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .hero .desc {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccd2d9;
+        }
+
+        /* thesis */
+        .thesis {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .thesis p {
+            font-size: 20px;
+            margin: 28px 0;
+            color: #d0d7e0;
+        }
+
+        .thesis strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .thesis .block {
+            border-left: 3px solid var(--gold);
+            padding-left: 30px;
+            text-align: left;
+            margin: 40px 0;
+            background: rgba(246,184,62,0.02);
+            padding: 30px;
+            border-radius: 0 20px 20px 0;
+        }
+
+        /* token grid */
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .token-card {
+            background: #12161b;
+            border: 1px solid #2a313a;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 0 0 0 transparent;
+            transition: 0.2s;
+            border-color: #3a4250;
+            box-shadow: 0 0 15px rgba(246,184,62,0.1);
+        }
+
+        .token-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 25px rgba(246,184,62,0.2);
+        }
+
+        .token-label {
+            color: #9aa3b0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .token-value {
+            font-size: 26px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .token-value.contract {
+            font-size: 16px;
+            background: #1e2329;
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            font-family: monospace;
+            border: 1px dashed #f6b83e;
+            color: #ddd;
+        }
+
+        /* why grid */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .why-card {
+            background: #12161b;
+            border: 1px solid #2a313a;
+            border-radius: 20px;
+            padding: 28px 20px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .why-card h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--gold);
+        }
+
+        .why-card p {
+            color: #b0b8c5;
+            font-size: 16px;
+        }
+
+        /* phases */
+        .phases {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .phase {
+            flex: 1 1 200px;
+            background: #12161b;
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #2e3742;
+            position: relative;
+        }
+
+        .phase .number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .phase h4 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .phase p {
+            color: #9fa8b5;
+        }
+
+        /* ecosystem */
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .eco-item {
+            background: #12161b;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #2a313a;
+        }
+
+        .eco-item h4 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        .eco-item p {
+            color: #b0b8c5;
+        }
+
+        /* final cta */
+        .final {
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(246,184,62,0.1) 0%, transparent 70%);
+            padding: 100px 0;
+        }
+
+        .final blockquote {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.3;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            color: #ffffff;
+        }
+
+        .final blockquote span {
+            color: var(--gold);
+            text-shadow: 0 0 15px #f6b83e;
+        }
+
+        .final .btn {
+            font-size: 20px;
+            padding: 18px 50px;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #7a8592;
+            border-top: 1px solid #1e2329;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #ccd2d9;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 1000px) {
+            .token-grid, .why-grid, .eco-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .token-grid, .why-grid, .eco-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 40px; }
+            .hero h1 .big { font-size: 56px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="logo-circle">
+                    <!-- your exact logo -->
+                    <img src="https://i.ibb.co/600wb6n0/file-00000000ffd071f88a1c594eaa71c8cf.png" alt="ONE CANDLE logo">
+                </div>
+                <div class="logo-text">ONE CANDLE <span>$WICK</span></div>
+            </div>
+            <div class="social-links">
+                <!-- X (Twitter) -->
+                <a href="https://x.com/candlewick138" target="_blank" rel="noopener" class="social-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <!-- Telegram -->
+                <a href="https://t.me/candlewick138" target="_blank" rel="noopener" class="social-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.4-.79 4.73-1.12 6.28-.14.66-.4.88-.66.94-.56.12-.98-.38-1.52-.74-.88-.6-1.38-.97-2.24-1.56-.99-.68-.35-1.05.22-1.66.15-.16 2.76-2.5 2.81-2.71.01-.03.02-.16-.1-.23-.12-.07-.3-.04-.43-.02-.18.02-3.12 1.96-3.52 2.28-.08.06-.24.12-.46.08-.36-.06-1.08-.35-1.6-.57-.66-.27-1.18-.42-1.14-.88.02-.24.26-.48.72-.74 1.37-.66 3.66-1.44 5.28-1.95 1.28-.4 3.33-.98 3.33-.98s.85-.3 1.06-.3c.1 0 .26.02.34.12.07.1.07.27.05.4z"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>
+                    <span class="big">ONE CANDLE</span>
+                    ($WICK)
+                </h1>
+                <div class="sub">One Flame. Infinite Fire.</div>
+                <div class="desc">
+                    A decentralized ignition protocol built for long-term market impact.
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">View Whitepaper</a>
+                    <a href="#" class="btn btn-outline">Buy $WICK</a>
+                    <a href="#" class="btn btn-outline">Explore Ecosystem</a>
+                </div>
+                <p style="color:#6f7a88; margin-top:40px; font-size:14px;">Minimal. Clean. No noise.</p>
+            </div>
+        </section>
+
+        <!-- 2. Philosophy / Ignition Thesis -->
+        <section>
+            <div class="container thesis">
+                <h2 class="section-title"><span>The Ignition Thesis</span></h2>
+                <p><strong>Markets don’t move from noise.</strong> They move from conviction.</p>
+                <p>ONE CANDLE represents the moment momentum begins.</p>
+                <div class="block">
+                    <p>✧ Not a pump token<br>
+                    ✧ Built for structural growth<br>
+                    ✧ Community-driven ignition model</p>
+                </div>
+                <p style="font-style:italic; color:#c0c8d2;">Make it intelligent, not hype.</p>
+            </div>
+        </section>
+
+        <!-- 3. Token Overview -->
+        <section>
+            <div class="container">
+                <h2 class="section-title"><span>Token Overview</span></h2>
+                <div class="token-grid">
+                    <div class="token-card">
+                        <div class="token-label">Total Supply</div>
+                        <div class="token-value">1,000,000,000</div>
+                    </div>
+                    <div class="token-card">
+                        <div class="token-label">Contract Address</div>
+                        <div class="token-value contract">TBA (will be added later)</div>
+                    </div>
+                    <div class="token-card">
+                        <div class="token-label">Network</div>
+                        <div class="token-value">TON Blockchain</div>
+                    </div>
+                    <div class="token-card">
+                        <div class="token-label">Liquidity Status</div>
+                        <div class="token-value">Locked in LP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Why $WICK Is Different -->
+        <section>
+            <div class="container">
+                <h2 class="section-title"><span>Why $WICK Is Different</span></h2>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <h3>🔥 Strategic Liquidity Model</h3>
+                        <p>Deep, locked liquidity ensuring stable ignition.</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>⏳ Controlled Emission Structure</h3>
+                        <p>Emission designed for long-term alignment.</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>⚙️ Long-Term Ignition Mechanics</h3>
+                        <p>Mechanisms that reward conviction, not speculation.</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>🌍 Community-Led Expansion</h3>
+                        <p>Decisions guided by those who believe in the flame.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Ignition Phases (Roadmap) -->
+        <section>
+            <div class="container">
+                <h2 class="section-title"><span>Ignition Phases</span></h2>
+                <div class="phases">
+                    <div class="phase">
+                        <span class="number">I</span>
+                        <h4>Foundation</h4>
+                        <p>Smart contract deployment, initial liquidity, community building.</p>
+                    </div>
+                    <div class="phase">
+                        <span class="number">II</span>
+                        <h4>Expansion</h4>
+                        <p>Strategic partnerships, marketing ignition, exchange listings.</p>
+                    </div>
+                    <div class="phase">
+                        <span class="number">III</span>
+                        <h4>Acceleration</h4>
+                        <p>Ecosystem tools, AI integrations, governance rollout.</p>
+                    </div>
+                    <div class="phase">
+                        <span class="number">IV</span>
+                        <h4>Market Presence</h4>
+                        <p>Full decentralization, institutional readiness, global recognition.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Ecosystem Vision -->
+        <section>
+            <div class="container">
+                <h2 class="section-title"><span>Ecosystem Vision</span></h2>
+                <div class="eco-grid">
+                    <div class="eco-item">
+                        <h4>🤖 AI Integration</h4>
+                        <p>Predictive analytics and automated ignition strategies.</p>
+                    </div>
+                    <div class="eco-item">
+                        <h4>📊 Trading Tools</h4>
+                        <p>Advanced charts, limit orders, and portfolio management.</p>
+                    </div>
+                    <div class="eco-item">
+                        <h4>🤝 Partnerships</h4>
+                        <p>Collaborations with leading DeFi protocols and platforms.</p>
+                    </div>
+                    <div class="eco-item">
+                        <h4>🗳️ Governance</h4>
+                        <p>Community voting on key parameters and treasury allocation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Final Section -->
+        <section class="final">
+            <div class="container">
+                <blockquote>
+                    “Every market shift begins with a <span>single spark</span>.”
+                </blockquote>
+                <h3 style="font-size: 32px; margin-bottom: 30px; font-weight: 400;">Ignite With Us</h3>
+                <a href="https://t.me/candlewick138" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 22px; padding: 18px 60px;">Join Community</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 20px; align-items: center; margin-bottom: 30px;">
+                <img src="https://i.ibb.co/600wb6n0/file-00000000ffd071f88a1c594eaa71c8cf.png" alt="logo small" style="width: 40px; height: 40px; border-radius: 50%;">
+                <span style="font-size: 20px;">ONE CANDLE <span style="color: var(--gold);">$WICK</span></span>
+            </div>
+            <div class="footer-links">
+                <a href="https://x.com/candlewick138" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://t.me/candlewick138" target="_blank" rel="noopener">Telegram</a>
+                <a href="#">Whitepaper</a>
+                <a href="#">Ecosystem</a>
+            </div>
+            <p style="margin-top: 40px;">© 2026 ONE CANDLE. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #5f6977;">Even the smallest candle can burn the market.</p>
+        </div>
+    </footer>
+</body>
+</html>
